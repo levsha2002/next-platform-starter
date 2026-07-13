@@ -21,8 +21,9 @@ export function Footer() {
                 </Link>
             </nav>
             <p className="text-white/70">
-                {company.ownerName} is a licensed insurance agent in the State of Florida — License #{company.license},
-                NPN #{company.npn}. Office: {company.address}.
+                {company.legalName} is a licensed insurance agency in the State of Florida — Agency License #
+                {company.license}, NPN #{company.npn}. Agent: {company.agent.name}, License #{company.agent.license},
+                NPN #{company.agent.npn}. Office: {company.address}.
             </p>
             <p className="text-white/70">
                 Insurance products are subject to terms, conditions, availability, and underwriting review and

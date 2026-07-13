@@ -15,10 +15,11 @@ const content = `
 
 ## Licensing
 
-${company.ownerName} is a licensed insurance agent in the State of Florida:
+${company.legalName} is a licensed insurance agency in the State of Florida:
 
-- **Florida License #:** ${company.license}
-- **National Producer Number (NPN):** ${company.npn}
+- **Florida Agency License #:** ${company.license}
+- **Agency National Producer Number (NPN):** ${company.npn}
+- **Principal Agent:** ${company.agent.name} — License #${company.agent.license}, NPN #${company.agent.npn}
 - **Office:** ${company.address}
 - **Phone:** ${company.phone}
 
@@ -26,7 +27,7 @@ License status can be verified through the Florida Department of Financial Servi
 
 ## Carrier Affiliation
 
-${company.ownerName} is an agent appointed with Allstate and affiliated companies. Allstate and its logo are registered trademarks of Allstate Insurance Company. This website is operated by the agent's office and is not the official website of Allstate Insurance Company. *(Confirm the exact required affiliation wording and obtain website approval from Allstate's agency marketing/compliance program before publishing.)*
+${company.legalName} and its agents are appointed with Allstate and affiliated companies. Allstate and its logo are registered trademarks of Allstate Insurance Company. This website is operated by the agent's office and is not the official website of Allstate Insurance Company. *(Confirm the exact required affiliation wording and obtain website approval from Allstate's agency marketing/compliance program before publishing.)*
 
 ## No Coverage Bound
 
