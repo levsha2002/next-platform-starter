@@ -20,17 +20,19 @@ export function LeadForm() {
             setError(null);
             const myForm = event.target;
             const formData = new FormData(myForm);
-            const res = await fetch('/__forms.html', {
+            const payload = Object.fromEntries(formData.entries());
+            const res = await fetch('/api/lead', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: new URLSearchParams(formData).toString()
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
             });
-            if (res.status === 200) {
+            if (res.ok) {
                 setStatus('ok');
                 myForm.reset();
             } else {
+                const body = await res.json().catch(() => ({}));
                 setStatus('error');
-                setError(`${res.status} ${res.statusText}`);
+                setError(body.error || `${res.status} ${res.statusText}`);
             }
         } catch (e) {
             setStatus('error');
