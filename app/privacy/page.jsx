@@ -41,6 +41,10 @@ If you provide your phone number and consent on our forms, we may contact you by
 
 We may share information with service providers who process it on our behalf (e.g., website hosting and form processing by Netlify, Inc.), with professional advisors, or when required by law. We require service providers to protect your information and use it only for the services they provide to us.
 
+**Insurance quotes and applications.** If you request an insurance quote or apply for coverage, information you provide may be shared with insurance carriers (including Allstate and affiliated companies), rating and underwriting services, and related service providers solely for the purpose of obtaining quotes, underwriting, and servicing your policy, consistent with applicable insurance privacy laws (including the Gramm-Leach-Bliley Act and Fla. Stat. ch. 626 privacy provisions).
+
+**Translations.** Portions of this website are offered in Spanish and Russian for convenience. In case of any discrepancy, the English version of this policy controls.
+
 ## 5. Data Security and Breach Notification
 
 We use commercially reasonable safeguards to protect personal information. In accordance with the Florida Information Protection Act (Fla. Stat. § 501.171), we will notify affected Florida residents of a breach of security involving their personal information as required by law.

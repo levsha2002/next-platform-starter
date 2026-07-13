@@ -25,6 +25,10 @@ You may use this website only for lawful purposes. You agree not to interfere wi
 
 Content on this website is provided for general informational purposes only and does not constitute legal, financial, insurance, or other professional advice. You should consult a qualified professional before acting on any information found here.
 
+## 2A. Insurance Disclaimer
+
+Nothing on this website binds, changes, or extends insurance coverage, and coverage cannot be bound, amended, or cancelled through this website, by email, or by voicemail. Quotes are estimates only, based on the information you provide, and are subject to the insurance company's underwriting review, approval, terms, conditions, and availability. See our [Disclosures](/disclosures) page for licensing information and additional insurance disclosures. In the event of any conflict between this website and an insurance policy, the terms of the policy control. Portions of this website are offered in Spanish and Russian for convenience only; the English version controls.
+
 ## 3. Intellectual Property
 
 The website and its content (text, graphics, logos, and code) are owned by us or our licensors and are protected by copyright, trademark, and other laws. You may not reproduce or distribute content from this website without prior written consent, except as permitted for personal, non-commercial use.

@@ -1,21 +1,22 @@
 // Central site configuration. Update these values to rebrand the entire portal
 // (hero copy, metadata, legal pages, footer) from a single place.
 export const siteConfig = {
-    name: 'Next Platform Starter',
-    tagline: 'Launch a modern, high-converting web portal in days — not months.',
+    name: 'Kozlov Insurance Agency',
+    tagline: 'Auto, Home & Life Insurance in Florida City, FL',
     description:
-        'A production-ready Next.js portal on Netlify with built-in lead capture, SEO, and compliance pages. Deploy in seconds — no configuration required.',
+        'Get a free, no-obligation insurance quote from a licensed local agent. Auto, home, renters, life, and business insurance for Florida City, Homestead, and all of Miami-Dade County.',
     url: process.env.URL || 'http://localhost:3000',
     company: {
-        // TODO: replace the placeholders below with your registered business details
-        // before going to production. They appear on the Privacy Policy, Terms of
-        // Service, and in the site footer.
-        legalName: '[Your Company Legal Name, LLC]',
-        address: '[Street Address], [City], Florida [ZIP]',
-        email: 'contact@example.com',
-        phone: '(555) 555-5555'
-    },
-    social: {
-        github: 'https://github.com/netlify-templates/next-platform-starter'
+        // TODO: if the agency operates as a registered legal entity (LLC/Corp),
+        // replace legalName with the exact registered entity name.
+        legalName: 'Mikhail Kozlov, Licensed Insurance Agent',
+        ownerName: 'Mikhail Kozlov',
+        address: '33550 South Dixie Highway, Ste 102, Florida City, FL 33034',
+        email: 'mikhailkozlov@allstate.com',
+        phone: '(305) 247-8877',
+        phoneHref: 'tel:+13052478877',
+        license: 'W639521',
+        npn: '17798891',
+        county: 'Miami-Dade'
     }
 };

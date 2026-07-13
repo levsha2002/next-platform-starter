@@ -1,7 +1,7 @@
 import { siteConfig } from '../data/site';
 
 export default function sitemap() {
-    const routes = ['', '/contact', '/privacy', '/terms', '/classics', '/image-cdn', '/revalidation'];
+    const routes = ['', '/contact', '/privacy', '/terms', '/disclosures'];
     return routes.map((route) => ({
         url: `${siteConfig.url}${route}`,
         lastModified: new Date(),

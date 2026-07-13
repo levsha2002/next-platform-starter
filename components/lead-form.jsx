@@ -4,11 +4,12 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Alert } from './alert';
 import { Card } from './card';
+import { useLang } from './language-provider';
 import { siteConfig } from '../data/site';
 
-const interestOptions = ['General Inquiry', 'Request a Quote', 'Schedule a Consultation', 'Partnership', 'Support'];
-
 export function LeadForm() {
+    const { lang, t } = useLang();
+    const f = t.form;
     const [status, setStatus] = useState(null);
     const [error, setError] = useState(null);
 
@@ -39,24 +40,22 @@ export function LeadForm() {
 
     if (status === 'ok') {
         return (
-            <Card title="Thank you!">
-                <p>
-                    Your request has been received. A member of our team will reach out within one business day. In the
-                    meantime, feel free to explore the rest of the site.
-                </p>
+            <Card title={f.thanksTitle}>
+                <p>{f.thanksText}</p>
             </Card>
         );
     }
 
     return (
-        <Card title="Get in Touch">
+        <Card title={f.cardTitle}>
             <form
                 name="lead-inquiry"
                 onSubmit={handleFormSubmit}
                 className="flex flex-col gap-4"
-                aria-label="Contact and lead inquiry form"
+                aria-label={f.cardTitle}
             >
                 <input type="hidden" name="form-name" value="lead-inquiry" />
+                <input type="hidden" name="language" value={lang} />
                 <p className="hidden">
                     <label>
                         Don&apos;t fill this out if you&apos;re human: <input name="bot-field" />
@@ -64,51 +63,48 @@ export function LeadForm() {
                 </p>
                 <div className="flex flex-col gap-4 sm:flex-row">
                     <label className="flex flex-col flex-1 gap-1 text-sm font-medium">
-                        First name *
+                        {f.firstName} *
                         <input name="first-name" type="text" autoComplete="given-name" required className="input" />
                     </label>
                     <label className="flex flex-col flex-1 gap-1 text-sm font-medium">
-                        Last name *
+                        {f.lastName} *
                         <input name="last-name" type="text" autoComplete="family-name" required className="input" />
                     </label>
                 </div>
                 <label className="flex flex-col gap-1 text-sm font-medium">
-                    Email *
+                    {f.email} *
                     <input name="email" type="email" autoComplete="email" required className="input" />
                 </label>
                 <label className="flex flex-col gap-1 text-sm font-medium">
-                    Phone
+                    {f.phone}
                     <input name="phone" type="tel" autoComplete="tel" className="input" />
                 </label>
                 <label className="flex flex-col gap-1 text-sm font-medium">
-                    How can we help? *
+                    {f.interest} *
                     <select name="interest" required defaultValue="" className="input bg-white">
                         <option value="" disabled>
-                            Select an option
+                            {f.selectOption}
                         </option>
-                        {interestOptions.map((option) => (
-                            <option key={option} value={option}>
-                                {option}
+                        {f.interestOptions.map((option) => (
+                            <option key={option.value} value={option.value}>
+                                {option.label}
                             </option>
                         ))}
                     </select>
                 </label>
                 <label className="flex flex-col gap-1 text-sm font-medium">
-                    Message
+                    {f.message}
                     <textarea name="message" rows={4} className="input" />
                 </label>
                 <label className="flex items-start gap-2 text-xs font-normal">
                     <input type="checkbox" name="consent" value="yes" required className="mt-0.5" />
                     <span>
-                        By checking this box, I expressly consent to receive calls, text messages, and emails from{' '}
-                        {siteConfig.company.legalName} at the contact information provided above regarding my inquiry,
-                        including via automated technology. Consent is not a condition of any purchase. Message and data
-                        rates may apply. I can opt out at any time. See our{' '}
-                        <Link href="/privacy">Privacy Policy</Link> and <Link href="/terms">Terms of Service</Link>. *
+                        {f.consentPrefix} {siteConfig.company.legalName} {f.consentSuffix}{' '}
+                        <Link href="/privacy">{f.privacyPolicy}</Link> {f.and} <Link href="/terms">{f.terms}</Link>. *
                     </span>
                 </label>
                 <button className="btn" type="submit" disabled={status === 'pending'}>
-                    {status === 'pending' ? 'Sending…' : 'Send Request'}
+                    {status === 'pending' ? f.sending : f.submit}
                 </button>
                 {status === 'error' && <Alert type="error">{error}</Alert>}
             </form>

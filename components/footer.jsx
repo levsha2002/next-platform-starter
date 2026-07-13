@@ -3,9 +3,10 @@ import { siteConfig } from '../data/site';
 
 export function Footer() {
     const year = new Date().getFullYear();
+    const { company } = siteConfig;
     return (
-        <footer className="flex flex-col gap-4 pt-16 pb-12 sm:pt-24 sm:pb-16">
-            <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <footer className="flex flex-col gap-4 pt-16 pb-12 text-sm sm:pt-24 sm:pb-16">
+            <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2">
                 <Link href="/contact" className="decoration-dashed text-primary underline-offset-8">
                     Contact
                 </Link>
@@ -15,15 +16,22 @@ export function Footer() {
                 <Link href="/terms" className="decoration-dashed text-primary underline-offset-8">
                     Terms of Service
                 </Link>
-                <Link
-                    href="https://docs.netlify.com/frameworks/next-js/overview/"
-                    className="decoration-dashed text-primary underline-offset-8"
-                >
-                    Next.js on Netlify
+                <Link href="/disclosures" className="decoration-dashed text-primary underline-offset-8">
+                    Disclosures
                 </Link>
             </nav>
-            <p className="text-sm text-white/70">
-                © {year} {siteConfig.company.legalName}. All rights reserved.
+            <p className="text-white/70">
+                {company.ownerName} is a licensed insurance agent in the State of Florida — License #{company.license},
+                NPN #{company.npn}. Office: {company.address}.
+            </p>
+            <p className="text-white/70">
+                Insurance products are subject to terms, conditions, availability, and underwriting review and
+                approval. Quotes are estimates only and are not a contract, binder, or guarantee of coverage. No
+                coverage is bound, changed, or extended until confirmed in writing by the insurance company. See our{' '}
+                <Link href="/disclosures">full disclosures</Link>.
+            </p>
+            <p className="text-white/70">
+                © {year} {company.legalName}. All rights reserved.
             </p>
         </footer>
     );
