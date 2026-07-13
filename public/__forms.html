@@ -1,11 +1,23 @@
 <html>
     <head></head>
     <body>
-        <form name="feedback" data-netlify="true" hidden>
+        <form name="feedback" data-netlify="true" netlify-honeypot="bot-field" hidden>
             <input type="hidden" name="form-name" value="feedback" />
+            <input name="bot-field" type="text" />
             <input name="name" type="text" />
-            <input name="email" type="text" />
+            <input name="email" type="email" />
             <input name="message" type="text" />
+        </form>
+        <form name="lead-inquiry" data-netlify="true" netlify-honeypot="bot-field" hidden>
+            <input type="hidden" name="form-name" value="lead-inquiry" />
+            <input name="bot-field" type="text" />
+            <input name="first-name" type="text" />
+            <input name="last-name" type="text" />
+            <input name="email" type="email" />
+            <input name="phone" type="tel" />
+            <input name="interest" type="text" />
+            <textarea name="message"></textarea>
+            <input name="consent" type="checkbox" />
         </form>
     </body>
 </html>
